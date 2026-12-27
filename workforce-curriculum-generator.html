@@ -1,1 +1,620 @@
-file:///C:/Users/Nutbu/Downloads/workforce-curriculum-generator.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workforce ESOL Curriculum: SOP-to-Lesson Demo | Staycee Hicks</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 1.5rem;
+      padding: 1.75rem 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    select, textarea, input[type="password"] {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select:focus, textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: #f0f7ff; }
+
+    .api-drawer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .api-toggle {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .hidden { display: none; }
+
+    .guardrail-banner {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .standards-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .standard-tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .section-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-block h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .vocab-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem;
+    }
+
+    .vocab-term {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+    }
+
+    .vocab-def {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .dialogue-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .dialogue-line {
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .dialogue-line:last-child { margin-bottom: 0; }
+
+    .speaker {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .practice-list {
+      padding-left: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .practice-list li { margin-bottom: 0.5rem; }
+
+    .prompt-inspector {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      margin-top: 1rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      header, .input-panel, .toolbar, .guardrail-banner, .prompt-inspector { display: none !important; }
+      .grid { display: block; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+    .field-label { font-weight: 600; font-size: 0.9rem; margin: 1rem 0 0.4rem; }
+    .source-text { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.85rem; font-size: 0.92rem; line-height: 1.5; }
+    .note { font-size: 0.82rem; color: #475569; }
+    footer.note { padding-bottom: 2rem; }
+    .chip[aria-pressed="true"] { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">Sample Demo</span>
+      <span class="badge">Mapped to Florida Adult ESOL Framework</span>
+      <span class="badge">Workplace &amp; Safety ESOL</span>
+    </div>
+    <h1>Workforce ESOL Curriculum: SOP-to-Lesson Demo</h1>
+    <p>Created by Staycee Hicks, M.A. This demo shows how a workplace procedure or job description can become an English lesson at two levels. It has six prepared lessons: three workplace topics, two levels each.</p>
+  </div>
+</header>
+
+<main class="container grid">
+  <section class="card input-panel">
+    <h2>Choose a Sample Lesson</h2>
+
+    <p class="field-label">Workplace topic:</p>
+    <div class="preset-chips">
+      <button type="button" class="chip" data-key="safety" aria-pressed="true" onclick="loadPreset('safety')">Chemical &amp; PPE Safety</button>
+      <button type="button" class="chip" data-key="operations" aria-pressed="false" onclick="loadPreset('operations')">Facilities &amp; Hygiene</button>
+      <button type="button" class="chip" data-key="logistics" aria-pressed="false" onclick="loadPreset('logistics')">Warehouse &amp; Equipment</button>
+    </div>
+
+    <label for="levelSelect">English level:</label>
+    <select id="levelSelect" onchange="loadPreset(currentKey)">
+      <option value="beginner">High Beginning (NRS ESL Level 3)</option>
+      <option value="intermediate">Low Intermediate (NRS ESL Level 4)</option>
+    </select>
+
+    <p class="field-label">Source text for this lesson:</p>
+    <div id="scenarioText" class="source-text"></div>
+    <p class="note">These are fictional samples written for this demo. They are not from a real employer.</p>
+  </section>
+
+  <section class="card">
+    <h2>
+      <span id="moduleTitle">Chemical Handling, Labels &amp; PPE Compliance</span>
+      <div class="toolbar">
+        <button type="button" class="btn-secondary" onclick="togglePromptInspector()">View AI Prompt Design</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">Print Lesson</button>
+      </div>
+    </h2>
+
+    <div class="guardrail-banner">
+      <strong>About this demo:</strong> Every lesson here was prepared in advance. The page does not run AI or read new documents. Before using a lesson with learners, check it against the employer's own procedures.
+    </div>
+
+    <div id="standardsBar" class="standards-bar"></div>
+
+    <div class="section-block">
+      <h3>1. Job- &amp; Safety-Critical Vocabulary</h3>
+      <div id="vocabContainer" class="vocab-grid"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>2. On-the-Job Communication Dialogue</h3>
+      <div id="dialogueContainer" class="dialogue-box"></div>
+    </div>
+
+    <div class="section-block">
+      <h3>3. Applied Comprehension &amp; Safety Check</h3>
+      <ol id="practiceContainer" class="practice-list"></ol>
+    </div>
+
+    <div id="promptInspector" class="prompt-inspector hidden"></div>
+  </section>
+</main>
+
+<footer class="container note">
+  <p>Standards: ELP Anchor Standards, ELP levels and Life and Work Competencies are from the Florida Department of Education Adult ESOL Curriculum Framework. The match between each lesson and its standards is the designer's own and has not been reviewed by the state.</p>
+  <p>&copy; 2026 Staycee Hicks. All rights reserved.</p>
+</footer>
+
+<script>
+  const SYSTEM_PROMPT = `You are an expert instructional designer and adult workforce ESOL curriculum architect.
+An instructional designer has provided source materials (a job description, Standard Operating Procedure [SOP], safety checklist, or live classroom question), a target standards framework (e.g., the Florida Adult ESOL Curriculum Framework), and a target English proficiency level.
+
+Output valid JSON only with this exact schema:
+{
+  "title": "Clear job- & safety-focused lesson title",
+  "standards": ["Standard tag 1", "Standard tag 2", "Proficiency level tag"],
+  "vocabulary": [{"term": "key job/safety term", "definition": "plain-language learner definition"}],
+  "dialogue": [{"speaker": "Job Role", "line": "Realistic workplace dialogue line"}],
+  "practice": ["Scaffolded check item 1", "Item 2", "Item 3"]
+}
+
+Constraints:
+- Extract authentic job duties and safety compliance steps directly from the pasted source text.
+- Strictly calibrate grammar and sentence length to the requested proficiency level (High Beginning vs. Low Intermediate).
+- Emphasize clear safety reporting, asking clarification questions, and following SOP steps accurately.`;
+
+  const ELP = {
+    2: "ELP Standard 2: Participate in spoken and written exchanges",
+    8: "ELP Standard 8: Determine the meaning of words and phrases"
+  };
+  const LW = {
+    "4.3": "FDOE Life and Work 4.3: Understand work-related safety standards and procedures",
+    "4.5": "FDOE Life and Work 4.5: Effectively use common workplace tools and technology",
+    "4.6": "FDOE Life and Work 4.6: Communicate effectively in the workplace"
+  };
+  const STANDARDS = {
+    safety: [ELP[2], ELP[8], LW["4.3"], LW["4.6"]],
+    operations: [ELP[2], ELP[8], LW["4.3"], LW["4.6"]],
+    logistics: [ELP[2], ELP[8], LW["4.3"], LW["4.5"], LW["4.6"]]
+  };
+
+  const PRESETS = {
+    safety: {
+      scenario: "SOP-104: Chemical Handling & PPE Compliance. Employees must read the product label and Safety Data Sheet (SDS) prior to use, verify proper dilution ratios on automated dispensers, wear protective eyewear and gloves, and immediately report unlabeled or leaking containers to a shift supervisor.",
+      beginner: {
+        title: "Chemical Handling, Labels & PPE Compliance (High Beginning)",
+        levelTag: "Level: NRS High Beginning, ELP Level 2",
+        vocabulary: [
+          { term: "PPE (Gloves & Eyewear)", definition: "Safety gear worn to protect hands and eyes from splashes." },
+          { term: "Hazard Label", definition: "The sticker on a bottle that warns about safety risks." },
+          { term: "Dilute", definition: "To mix a strong cleaner with the right amount of water." },
+          { term: "Leaking Container", definition: "A bottle or tank that has liquid dripping out." },
+          { term: "Report Immediately", definition: "Tell your supervisor right away when you see a safety problem." }
+        ],
+        dialogue: [
+          { speaker: "Team Member", line: "Excuse me, Supervisor. The label on this spray bottle is missing." },
+          { speaker: "Shift Supervisor", line: "Good catch. Never use an unlabeled container. Thank you for reporting it right away." },
+          { speaker: "Team Member", line: "Okay. I am wearing my gloves and safety glasses. Should I fill a new labeled bottle?" },
+          { speaker: "Shift Supervisor", line: "Yes. First, check the dilution on the dispenser." }
+        ],
+        practice: [
+          "Before using a chemical bottle, always read the _____________.",
+          "Wear protective _____________ and _____________ to protect your hands and eyes.",
+          "Role-Play: Tell your shift supervisor in two short sentences that a container is leaking."
+        ]
+      },
+      intermediate: {
+        title: "SDS Verification, Dilution Ratios & Hazard Reporting (Low Intermediate)",
+        levelTag: "Level: NRS Low Intermediate, ELP Level 3",
+        vocabulary: [
+          { term: "Safety Data Sheet (SDS)", definition: "An official reference sheet detailing chemical hazards, required PPE, and emergency steps." },
+          { term: "Dilution Ratio", definition: "The exact proportion of concentrated solution to water required by the SOP." },
+          { term: "Secondary Container", definition: "A portable spray bottle filled from a dispenser that must display a hazard label." },
+          { term: "Verify Prior to Use", definition: "Confirming equipment and labels meet safety standards before starting a task." },
+          { term: "Escalate a Hazard", definition: "Promptly notifying a supervisor so unsafe equipment can be tagged out of service." }
+        ],
+        dialogue: [
+          { speaker: "Team Member", line: "Hi Jordan, I checked the dispenser on station two before starting my shift, and the dilution gauge looks off." },
+          { speaker: "Shift Supervisor", line: "Thanks for verifying that before filling your bottles. Let's tag that unit out of service right now." },
+          { speaker: "Team Member", line: "Should I also set aside this secondary container since its hazard label is peeling?" },
+          { speaker: "Shift Supervisor", line: "Yes—never use a container with a damaged label. Use the backup station and log the issue on our safety sheet." }
+        ],
+        practice: [
+          "According to SOP-104, what must an employee read, check and wear when handling a chemical product?",
+          "Why is an incorrect dilution ratio both a personal safety hazard and a compliance issue?",
+          "Write a two-sentence safety report notifying your supervisor of a malfunctioning dispenser."
+        ]
+      }
+    },
+    operations: {
+      scenario: "SOP-210: High-Touch Sanitization & Restricted-Access Zones. Staff must check posted entry signage before entering restricted areas, don required protective barriers, sanitize high-touch surfaces using approved contact dwell times, and communicate clearly with occupants before beginning work.",
+      beginner: {
+        title: "Entry Signage & High-Touch Surface Sanitization (High Beginning)",
+        levelTag: "Level: NRS High Beginning, ELP Level 2",
+        vocabulary: [
+          { term: "Entry Signage", definition: "Signs on a door telling workers what rules or gear are needed inside." },
+          { term: "Restricted Area", definition: "A room or zone with special safety rules." },
+          { term: "Sanitize", definition: "To clean a surface with special liquid to remove germs." },
+          { term: "High-Touch Surface", definition: "Handles, switches, rails, and tables that people touch often." },
+          { term: "Ask Permission", definition: "Politely asking if it is okay to enter and begin work." }
+        ],
+        dialogue: [
+          { speaker: "Facilities Specialist", line: "(Knocks gently) Good morning. Facilities team. Is now a good time to sanitize the room?" },
+          { speaker: "Occupant", line: "Yes, come on in. What areas do you need to clean?" },
+          { speaker: "Facilities Specialist", line: "I will sanitize the door handles, desk, and light switches." },
+          { speaker: "Occupant", line: "Thank you for checking first." }
+        ],
+        practice: [
+          "Always read the _____________ on the door before entering a restricted area.",
+          "Door handles and light switches are examples of _____________ surfaces.",
+          "Speaking Practice: Knock politely and ask if you may enter to sanitize the work area."
+        ]
+      },
+      intermediate: {
+        title: "Restricted-Zone Protocols & Dwell-Time Compliance (Low Intermediate)",
+        levelTag: "Level: NRS Low Intermediate, ELP Level 3",
+        vocabulary: [
+          { term: "Posted Entry Signage", definition: "Instructions outside a zone specifying required barriers and entry conditions." },
+          { term: "Contact Dwell Time", definition: "The required minutes a sanitizing solution must remain wet on a surface to work." },
+          { term: "Cross-Contamination", definition: "Transferring contaminants from one zone or surface to another." },
+          { term: "Protective Barrier", definition: "Disposable gowns, masks, or gloves worn to prevent contamination." },
+          { term: "Occupant Coordination", definition: "Communicating clearly with people inside a space to minimize disruption." }
+        ],
+        dialogue: [
+          { speaker: "Facilities Specialist", line: "(Knocks and pauses) Good afternoon. I'm with Facilities Services—would this be an okay time to sanitize the high-touch surfaces in here?" },
+          { speaker: "Occupant", line: "Sure, go ahead. Do you need me to step out while you wipe down the counter?" },
+          { speaker: "Facilities Specialist", line: "You're welcome to stay, though I'll let the solution sit on the counter for the full dwell time in our procedure." },
+          { speaker: "Occupant", line: "Got it, I won't set my papers down until it dries. Thanks!" }
+        ],
+        practice: [
+          "Why does SOP-210 require observing a specific contact dwell time on high-touch surfaces?",
+          "How should you explain dwell time politely so an occupant does not touch a wet sanitized surface too soon?",
+          "List the steps you take when approaching a door with restricted-access signage."
+        ]
+      }
+    },
+    logistics: {
+      scenario: "Job Description: Warehouse & Material Handling Associate. Safely operate pallet jacks, inspect load stability before transport, keep emergency exits and fire lanes clear, use proper lifting posture, and confirm inventory counts with team leads.",
+      beginner: {
+        title: "Safe Lifting, Clear Lanes & Pallet Jack Basics (High Beginning)",
+        levelTag: "Level: NRS High Beginning, ELP Level 2",
+        vocabulary: [
+          { term: "Pallet Jack", definition: "A wheeled tool used to lift and move heavy wooden pallets." },
+          { term: "Load Stability", definition: "Making sure boxes are stacked evenly so they do not fall." },
+          { term: "Fire Lane / Exit", definition: "Walkways that must stay empty for fast emergency exit." },
+          { term: "Safe Lifting", definition: "Bending your knees and keeping your back straight when lifting." },
+          { term: "Inventory Count", definition: "Checking the exact number of boxes or items." }
+        ],
+        dialogue: [
+          { speaker: "Associate", line: "Hi Sam, I finished the inventory count for aisle three. There are twenty-four boxes." },
+          { speaker: "Team Lead", line: "Great. Before you move that pallet, check the load stability on the top row." },
+          { speaker: "Associate", line: "I see one loose box. I will re-stack it and keep the fire lane clear." },
+          { speaker: "Team Lead", line: "Perfect. Remember to bend your knees when you lift." }
+        ],
+        practice: [
+          "Never leave boxes or equipment blocking a _____________ or emergency exit.",
+          "To protect your back, always bend your _____________ when lifting heavy items.",
+          "Speaking Practice: Confirm an inventory count of 24 boxes with your team lead."
+        ]
+      },
+      intermediate: {
+        title: "Material Handling Safety & Inventory Verification (Low Intermediate)",
+        levelTag: "Level: NRS Low Intermediate, ELP Level 3",
+        vocabulary: [
+          { term: "Load Stability Inspection", definition: "Checking that stacked freight is balanced and wrapped before moving it." },
+          { term: "Ergonomic Lifting", definition: "Using leg strength and keeping loads close to the body to prevent back strain." },
+          { term: "Obstruction-Free Egress", definition: "Keeping emergency exits and marked safety lanes completely clear at all times." },
+          { term: "Discrepancy", definition: "A difference between the physical item count and the shipping manifest." },
+          { term: "Pre-Operation Check", definition: "Inspecting brakes, wheels, and hydraulics on a pallet jack before use." }
+        ],
+        dialogue: [
+          { speaker: "Associate", line: "Hey Sam, I ran a pre-operation check on the pallet jack and noticed the top layer on pallet six lacks load stability." },
+          { speaker: "Team Lead", line: "Good eye. Let's shrink-wrap that stack before moving it through the main corridor." },
+          { speaker: "Associate", line: "Will do. Also, I found a two-box discrepancy on the manifest—should I note that before staging it?" },
+          { speaker: "Team Lead", line: "Yes, log the discrepancy on the clipboard and stage the pallet in Bay B so the fire lane stays clear." }
+        ],
+        practice: [
+          "What two safety checks should occur before transporting a loaded pallet across the warehouse?",
+          "Define 'discrepancy' in the context of verifying an inventory manifest.",
+          "Write a brief handoff note to a team lead explaining why a pallet was re-wrapped before staging."
+        ]
+      }
+    }
+  };
+
+  let currentKey = "safety";
+
+  function renderModule(data, key) {
+    document.getElementById("moduleTitle").textContent = data.title;
+
+    const tags = [data.levelTag, ...STANDARDS[key]];
+
+    const standardsBar = document.getElementById("standardsBar");
+    standardsBar.innerHTML = tags
+      .map(s => `<span class="standard-tag">${s}</span>`)
+      .join("");
+
+    const vocabContainer = document.getElementById("vocabContainer");
+    vocabContainer.innerHTML = data.vocabulary
+      .map(v => `
+        <div class="vocab-item">
+          <div class="vocab-term">${v.term}</div>
+          <div class="vocab-def">${v.definition}</div>
+        </div>
+      `)
+      .join("");
+
+    const dialogueContainer = document.getElementById("dialogueContainer");
+    dialogueContainer.innerHTML = data.dialogue
+      .map(d => `<div class="dialogue-line"><span class="speaker">${d.speaker}:</span> ${d.line}</div>`)
+      .join("");
+
+    const practiceContainer = document.getElementById("practiceContainer");
+    practiceContainer.innerHTML = data.practice
+      .map(p => `<li>${p}</li>`)
+      .join("");
+  }
+
+  function loadPreset(key) {
+    currentKey = key;
+    const level = document.getElementById("levelSelect").value;
+    document.getElementById("scenarioText").textContent = PRESETS[key].scenario;
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.key === key)));
+    renderModule(PRESETS[key][level], key);
+  }
+
+  function togglePromptInspector() {
+    const el = document.getElementById("promptInspector");
+    el.textContent = "AI PROMPT DESIGN (shown for reference; this page does not run it):\n\n" + SYSTEM_PROMPT;
+    el.classList.toggle("hidden");
+  }
+
+  loadPreset("safety");
+</script>
+</body>
+</html>
