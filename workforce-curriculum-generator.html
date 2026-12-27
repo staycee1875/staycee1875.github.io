@@ -336,13 +336,13 @@
     </div>
 
     <label for="levelSelect">Target English Learner Proficiency Level:</label>
-    <select id="levelSelect">
+    <select id="levelSelect" onchange="generateModule()">
       <option value="beginner">Beginner (FL DOE ELPS Beginning • CEFR A1–A2)</option>
       <option value="intermediate">Intermediate (FL DOE ELPS Intermediate • CEFR B1)</option>
     </select>
 
     <label for="standardsInput">Standards &amp; Pedagogical Framework:</label>
-    <select id="standardsInput">
+    <select id="standardsInput" onchange="generateModule()">
       <option value="FL DOE Adult ESOL ELPS & CASAS GOALS">FL DOE Adult ESOL ELPS &amp; CASAS GOALS</option>
       <option value="OSHA Workplace Safety & CEFR Workforce">OSHA Workplace Safety &amp; CEFR Workforce</option>
       <option value="Corporate Onboarding & Competency Rubric">Corporate Onboarding &amp; Competency Rubric</option>
@@ -375,14 +375,10 @@
     </h2>
 
     <div class="guardrail-banner">
-      <strong>Human-in-the-Loop Quality Control:</strong> AI-generated workplace terminology and safety procedures are flagged for instructional designer review against official site SOPs and ELPS benchmarks prior to learner deployment.
+      <strong>Human-in-the-Loop Quality Control:</strong> AI-generated workplace terminology and safety procedures are flagged for instructional designer review against <span id="guardrailFramework">FL DOE Adult ESOL ELPS &amp; CASAS GOALS</span> benchmarks prior to learner deployment.
     </div>
 
-    <div id="standardsBar" class="standards-bar">
-      <span class="standard-tag">FL DOE ELPS: Workplace Safety &amp; Compliance</span>
-      <span class="standard-tag">CASAS 4.3.3: Interpret Safety Labels</span>
-      <span class="standard-tag">CEFR A1–A2 Scaffolded Register</span>
-    </div>
+    <div id="standardsBar" class="standards-bar"></div>
 
     <div class="section-block">
       <h3>1. Job- &amp; Safety-Critical Vocabulary</h3>
@@ -405,7 +401,7 @@
 
 <script>
   const SYSTEM_PROMPT = `You are an expert instructional designer and adult workforce ESOL curriculum architect.
-An instructional designer has provided source materials (a job description, Standard Operating Procedure [SOP], safety checklist, or live classroom question), a target standards framework (e.g., FL DOE Adult ESOL ELPS, CASAS GOALS), and a target English proficiency level.
+An instructional designer has provided source materials (a job description, Standard Operating Procedure [SOP], safety checklist, or live classroom question), a target standards framework (e.g., FL DOE Adult ESOL ELPS, OSHA Workplace Safety, or Corporate Onboarding Rubrics), and a target English proficiency level.
 
 Output valid JSON only with this exact schema:
 {
@@ -421,12 +417,27 @@ Constraints:
 - Strictly calibrate grammar and sentence length to the requested proficiency level (Beginner A1-A2 vs. Intermediate B1).
 - Emphasize clear safety reporting, asking clarification questions, and following SOP steps accurately.`;
 
+  const FRAMEWORK_TAGS = {
+    "FL DOE Adult ESOL ELPS & CASAS GOALS": [
+      "FL DOE ELPS: Workplace Safety & Compliance",
+      "CASAS GOALS 4.3: Occupational Health & Safety"
+    ],
+    "OSHA Workplace Safety & CEFR Workforce": [
+      "OSHA 1910: Hazard & PPE Communication",
+      "CEFR Workforce: Operational Safety Standards"
+    ],
+    "Corporate Onboarding & Competency Rubric": [
+      "Corporate Onboarding: SOP Mastery",
+      "Competency Rubric: Role Readiness & Compliance"
+    ]
+  };
+
   const PRESETS = {
     safety: {
       scenario: "SOP-104: Chemical Handling & PPE Compliance. Employees must inspect Safety Data Sheet (SDS) labels prior to use, verify proper dilution ratios on automated dispensers, wear protective eyewear and gloves, and immediately report unlabeled or leaking containers to a shift supervisor.",
       beginner: {
         title: "Chemical Handling, SDS Labels & PPE Compliance (Beginner)",
-        standards: ["FL DOE ELPS: Workplace Safety", "CASAS 4.3.3: Interpret Safety Labels", "CEFR A1–A2 (Beginner)"],
+        levelTag: "CEFR A1–A2 (Beginner)",
         vocabulary: [
           { term: "PPE (Gloves & Eyewear)", definition: "Safety gear worn to protect hands and eyes from splashes." },
           { term: "Hazard Label", definition: "The sticker on a bottle that warns about safety risks." },
@@ -448,7 +459,7 @@ Constraints:
       },
       intermediate: {
         title: "SDS Verification, Dilution Ratios & Hazard Reporting (Intermediate)",
-        standards: ["FL DOE ELPS: Technical & Safety Procedures", "CASAS 4.3.3: Hazard Communication", "CEFR B1 (Intermediate)"],
+        levelTag: "CEFR B1 (Intermediate)",
         vocabulary: [
           { term: "Safety Data Sheet (SDS)", definition: "An official reference sheet detailing chemical hazards, required PPE, and emergency steps." },
           { term: "Dilution Ratio", definition: "The exact proportion of concentrated solution to water required by the SOP." },
@@ -473,7 +484,7 @@ Constraints:
       scenario: "SOP-210: High-Touch Sanitization & Restricted-Access Zones. Staff must check posted entry signage before entering restricted areas, don required protective barriers, sanitize high-touch surfaces using approved contact dwell times, and communicate clearly with occupants before beginning work.",
       beginner: {
         title: "Entry Signage & High-Touch Surface Sanitization (Beginner)",
-        standards: ["FL DOE ELPS: Following Sequential Directions", "CASAS 4.3.1: Workplace Safety Procedures", "CEFR A1–A2 (Beginner)"],
+        levelTag: "CEFR A1–A2 (Beginner)",
         vocabulary: [
           { term: "Entry Signage", definition: "Signs on a door telling workers what rules or gear are needed inside." },
           { term: "Restricted Area", definition: "A room or zone with special safety rules." },
@@ -495,7 +506,7 @@ Constraints:
       },
       intermediate: {
         title: "Restricted-Zone Protocols & Dwell-Time Compliance (Intermediate)",
-        standards: ["FL DOE ELPS: Workplace Communication & Protocols", "CASAS 4.3.1: Interpret Safety Rules", "CEFR B1 (Intermediate)"],
+        levelTag: "CEFR B1 (Intermediate)",
         vocabulary: [
           { term: "Posted Entry Signage", definition: "Instructions outside a zone specifying required barriers and entry conditions." },
           { term: "Contact Dwell Time", definition: "The required minutes a sanitizing solution must remain wet on a surface to work." },
@@ -520,7 +531,7 @@ Constraints:
       scenario: "Job Description: Warehouse & Material Handling Associate. Safely operate pallet jacks, inspect load stability before transport, keep emergency exits and fire lanes clear, use proper lifting posture, and confirm inventory counts with team leads.",
       beginner: {
         title: "Safe Lifting, Clear Lanes & Pallet Jack Basics (Beginner)",
-        standards: ["FL DOE ELPS: Job Duties & Safety", "CASAS 4.3.1: Prevent Workplace Injuries", "CEFR A1–A2 (Beginner)"],
+        levelTag: "CEFR A1–A2 (Beginner)",
         vocabulary: [
           { term: "Pallet Jack", definition: "A wheeled tool used to lift and move heavy wooden pallets." },
           { term: "Load Stability", definition: "Making sure boxes are stacked evenly so they do not fall." },
@@ -542,7 +553,7 @@ Constraints:
       },
       intermediate: {
         title: "Material Handling Safety & Inventory Verification (Intermediate)",
-        standards: ["FL DOE ELPS: Occupational & Technical English", "CASAS 4.4.2: Workplace Teamwork & Reporting", "CEFR B1 (Intermediate)"],
+        levelTag: "CEFR B1 (Intermediate)",
         vocabulary: [
           { term: "Load Stability Inspection", definition: "Checking that stacked freight is balanced and wrapped before moving it." },
           { term: "Ergonomic Lifting", definition: "Using leg strength and keeping loads close to the body to prevent back strain." },
@@ -565,11 +576,17 @@ Constraints:
     }
   };
 
-  function renderModule(data) {
+  function renderModule(data, isLiveApi = false) {
+    const framework = document.getElementById("standardsInput").value;
     document.getElementById("moduleTitle").textContent = data.title;
+    document.getElementById("guardrailFramework").textContent = framework;
+
+    const tags = isLiveApi && data.standards
+      ? data.standards
+      : [...(FRAMEWORK_TAGS[framework] || []), data.levelTag];
 
     const standardsBar = document.getElementById("standardsBar");
-    standardsBar.innerHTML = data.standards
+    standardsBar.innerHTML = tags
       .map(s => `<span class="standard-tag">${s}</span>`)
       .join("");
 
@@ -597,7 +614,7 @@ Constraints:
   function loadPreset(key) {
     const level = document.getElementById("levelSelect").value;
     document.getElementById("scenarioInput").value = PRESETS[key].scenario;
-    renderModule(PRESETS[key][level]);
+    renderModule(PRESETS[key][level], false);
   }
 
   function toggleApiSettings() {
@@ -627,7 +644,7 @@ Constraints:
       } else if (lower.includes("pallet") || lower.includes("warehouse") || lower.includes("lifting") || lower.includes("inventory")) {
         key = "logistics";
       }
-      renderModule(PRESETS[key][level]);
+      renderModule(PRESETS[key][level], false);
       return;
     }
 
@@ -662,17 +679,17 @@ Constraints:
       const rawText = result.content[0].text;
       const jsonMatch = rawText.match(/\{[\s\S]*\}/);
       const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
-      renderModule(parsed);
+      renderModule(parsed, true);
     } catch (err) {
       alert("API Error: " + err.message + "\n\nFalling back to built-in sample output.");
-      renderModule(PRESETS.safety[level]);
+      renderModule(PRESETS.safety[level], false);
     } finally {
       btn.disabled = false;
       btn.textContent = "Generate Job & Safety English Module";
     }
   }
 
-  renderModule(PRESETS.safety.beginner);
+  renderModule(PRESETS.safety.beginner, false);
 </script>
 </body>
 </html>
